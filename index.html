@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guia Didactica - Judo y Discapacidad Visual</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['"Source Serif 4"', 'serif'],
+          },
+          colors: {
+            cream: '#f5f0e8',
+            ink: '#1a1612',
+            accent: '#8b2a2a',
+            muted: '#6b6258',
+            border: '#d4c9b8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f5f0e8; color: #1a1612; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up  { animation: fadeUp 0.7s ease both; }
+    .delay-1  { animation-delay: 0.1s; }
+    .delay-2  { animation-delay: 0.22s; }
+    .delay-3  { animation-delay: 0.34s; }
+    .delay-4  { animation-delay: 0.46s; }
+    .delay-5  { animation-delay: 0.58s; }
+    .rule { border-top: 2px solid #1a1612; border-bottom: 1px solid #1a1612; }
+    .section-divider { height:1px; background:linear-gradient(to right,transparent,#8b2a2a,transparent); }
+    .text-card {
+      border-left: 3px solid #8b2a2a;
+      background: rgba(255,255,255,0.58);
+      backdrop-filter: blur(4px);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .text-card:hover { box-shadow: 0 6px 28px rgba(139,42,42,0.13); transform: translateY(-2px); }
+    .video-wrapper { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; background:#1a1612; }
+    .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+    .num-badge { font-family:'Playfair Display',serif; font-size:0.68rem; letter-spacing:0.15em; color:#8b2a2a; text-transform:uppercase; white-space:nowrap; }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image: radial-gradient(circle at 15% 20%,rgba(139,42,42,0.04) 0%,transparent 50%),
+                        radial-gradient(circle at 85% 80%,rgba(139,42,42,0.04) 0%,transparent 50%);
+      pointer-events:none; z-index:0;
+    }
+    main { position:relative; z-index:1; }
+    .strategy-tag { display:inline-block; background:#8b2a2a; color:#f5f0e8; font-family:'Playfair Display',serif; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; padding:2px 8px; margin-bottom:10px; }
+  </style>
+</head>
+<body class="font-body min-h-screen">
+
+  <!-- HEADER -->
+  <header class="max-w-5xl mx-auto px-6 pt-12 pb-6 fade-up">
+    <div class="rule py-3 mb-1 flex flex-wrap items-center justify-between gap-4">
+      <span class="num-badge">Politecnico Colombiano Jaime Isaza Cadavid</span>
+      <span class="num-badge">Pregrado Profesional en Deportes · 2026</span>
+    </div>
+    <div class="text-center py-10">
+      <p class="num-badge mb-4 delay-1 fade-up">Trabajo de Grado · Pregrado Profesional en Deportes</p>
+      <h1 class="font-display text-3xl md:text-5xl font-black leading-tight text-ink fade-up delay-2 max-w-4xl mx-auto">
+        Diseno de una guia didactica mediada por tecnologia como apoyo en el desarrollo de las capacidades fisicas y habilidades motrices para favorecer la
+        <span class="text-accent"> autonomia funcional de los Judokas con discapacidad visual</span>
+      </h1>
+      <p class="mt-5 text-muted text-base max-w-2xl mx-auto fade-up delay-3 leading-relaxed">
+        Plataforma web accesible que fortalece los procesos de ensenanza-aprendizaje del judo
+        para personas con discapacidad visual, mediante estrategias pedagogicas mediadas por tecnologia,
+        recursos tecnicos y metodologias adaptadas.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm text-muted fade-up delay-4">
+        <span>Estudiante: <strong class="text-ink">Jorge Mario Arbelaez Aguilar</strong></span>
+        <span>·</span>
+        <span class="text-accent font-medium">jorge_arbelaez84112@elpoli.edu.co</span>
+        <span>·</span>
+        <span>Profesor Asesor: <strong class="text-ink">Paula Andrea Velez</strong></span>
+      </div>
+    </div>
+    <div class="rule py-1"></div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pb-20 space-y-20">
+
+    <!-- 01 PLANTEAMIENTO Y OBJETIVOS -->
+    <section class="fade-up delay-5">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">01</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Planteamiento del Problema</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mb-10">
+        <div class="text-card rounded-sm p-6 shadow-sm md:col-span-2">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Problema Identificado</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Es poco comun encontrar estrategias didacticas que fortalezcan los procesos de ensenanza-aprendizaje
+            del Judo para personas con discapacidad visual, lo que limita las oportunidades de practica y evidencia
+            la falta de acompanamientos pedagogicos orientados al mejoramiento de las
+            <strong class="text-ink">capacidades fisicas y habilidades motrices</strong> de esta poblacion.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">A quien va dirigida?</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Dirigida a <strong class="text-ink">judokas con discapacidad visual</strong> y sus entrenadores.
+            Docentes de educacion fisica, investigadores y familias tambien encontraran aqui recursos
+            practicos para promover la inclusion deportiva y el desarrollo integral de este colectivo.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Que es esta plataforma?</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Una guia didactica digital con estrategias pedagogicas mediadas por tecnologia para fortalecer
+            la ensenanza del judo adaptado. Su diseno transforma contenidos tecnicos en experiencias
+            auditivas y sensoriales que superan las limitaciones de los metodos demostrativos tradicionales.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">01b</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Objetivos</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="text-card rounded-sm p-6 shadow-sm md:col-span-3">
+          <div class="strategy-tag">Objetivo General</div>
+          <p class="text-muted leading-relaxed text-sm">
+            Contribuir al diseno de una guia didactica mediada por tecnologia como apoyo en el desarrollo
+            de las <strong class="text-ink">capacidades fisicas y habilidades motrices</strong> para favorecer
+            la autonomia funcional de los Judokas con discapacidad visual.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Objetivo Especifico 01</div>
+          <p class="text-muted leading-relaxed text-sm">
+            Plantear estrategias pedagogicas para el desarrollo de las capacidades fisicas y las habilidades
+            motrices de los Judokas con discapacidad visual desde el diseno de una guia didactica mediada
+            por tecnologia.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Objetivo Especifico 02</div>
+          <p class="text-muted leading-relaxed text-sm">
+            Favorecer la autonomia funcional de los Judokas con discapacidad visual desde el diseno de
+            una guia didactica mediada por tecnologia como herramienta de apoyo pedagogico e inclusion
+            deportiva.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Metodologia</div>
+          <h3 class="font-display text-base font-bold text-ink mb-2">Enfoque Cualitativo</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            La investigacion se desarrolla bajo un <strong class="text-ink">enfoque cualitativo</strong>
+            (Vera &amp; Villery, 2022) con un diseno documental de soporte virtual (Arias &amp; Heredia, 2023;
+            Romero, 2022), que permite sistematizar estrategias pedagogicas adaptadas al contexto del
+            judo para personas con discapacidad visual.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 QUE ES EL JUDO + VIDEOS 1 y 2 -->
+    <section>
+      <div class="section-divider mb-10"></div>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">02</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Que es el Judo?</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 mb-8">
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-2">Historia y Origen</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Creado en Japon en 1882 por Jigoro Kano, el judo es un arte marcial basado en tecnicas
+            de proyeccion y control del cuerpo. La IJF (2023) lo reconoce como disciplina olimpica
+            que combina fuerza, tecnica y estrategia en busca de la eficiencia maxima.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-2">Filosofia de Kano</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Kano (2021) describe el judo como un sistema de educacion fisica y mental orientado a
+            la eficiencia maxima del individuo a traves del respeto mutuo. Su principio rector:
+            maxima eficiencia con minimo esfuerzo, trasciende el deporte.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-2">Valores del Judo</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Cortesia, coraje, sinceridad, honor, modestia, respeto y autocontrol son los pilares del
+            Codigo Moral del Judo (IJF, 2023). Estos valores forman ciudadanos integros y son
+            especialmente valiosos en el contexto del judo adaptado.
+          </p>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <div class="video-wrapper rounded-sm shadow-md overflow-hidden border border-border">
+            <iframe src="https://www.youtube.com/embed/ymhFXIfwkC4" title="Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="num-badge mt-0.5">Vid. 01</span>
+            <p class="text-sm text-ink font-semibold">Fundamentos del Judo — historia, filosofia y valores de la disciplina.</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="video-wrapper rounded-sm shadow-md overflow-hidden border border-border">
+            <iframe src="https://www.youtube.com/embed/gB6fxVkKyBY" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="num-badge mt-0.5">Vid. 02</span>
+            <p class="text-sm text-ink font-semibold">Judo en Accion — demostracion de tecnicas basicas de proyeccion y control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 JUDO PARA PERSONAS CON DISCAPACIDAD VISUAL -->
+    <section>
+      <div class="section-divider mb-10"></div>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">03</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Judo para Personas con Discapacidad Visual</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Que es el Judo Visual?</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Segun la IBSA (2024), el judo visual es una modalidad donde el contacto inicial mediante
+            el agarre es <strong class="text-ink">obligatorio</strong> para garantizar la equidad entre competidores.
+            Este agarre permanente reemplaza la informacion visual, convirtiendo el tacto en el
+            principal canal de comunicacion tecnica durante el combate.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Reglas IBSA Clave</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Los competidores inician siempre en contacto mediante el kumi-kata (agarre).
+            No se permite guiar verbalmente durante el combate. El arbitro interrumpe si se pierde
+            el contacto y reubica a los atletas para garantizar condiciones justas e igualitarias
+            en todo momento.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Discapacidad Visual: Definicion</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            La OMS (2019) la define como una deficiencia sensorial que limita significativamente
+            las actividades cotidianas. La ONCE (2024) la precisa como una limitacion total o muy
+            seria de la funcion visual que no puede corregirse con gafas ni tratamientos medicos.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Beneficios del Judo Adaptado</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Lesme et al. (2023) confirman que el deporte inclusivo es la herramienta pedagogica mas
+            potente para la adaptacion en jovenes con discapacidad visual. El judo desarrolla la
+            percepcion tactil, el equilibrio postural, la confianza en si mismo y habilidades de
+            orientacion espacial transferibles a la vida cotidiana.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 ESTRATEGIAS DIDACTICAS + VIDEOS 3 y 4 -->
+    <section>
+      <div class="section-divider mb-10"></div>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">04</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Estrategias Didacticas</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5 mb-10">
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Estrategia 01</div>
+          <h3 class="font-display text-base font-bold text-ink mb-2">Aprendizaje Tactil Guiado</h3>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Objetivo:</strong> Facilitar la comprension de tecnicas mediante el contacto corporal.</p>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Actividad:</strong> El entrenador guia al judoka permitiendo que explore la posicion del cuerpo y la direccion del movimiento con sus manos.</p>
+          <p class="text-muted text-sm"><strong class="text-ink">Recurso:</strong> Audio descriptivo de cada fase del movimiento disponible en la plataforma.</p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Estrategia 02</div>
+          <h3 class="font-display text-base font-bold text-ink mb-2">Descripcion Verbal de Tecnicas</h3>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Objetivo:</strong> Sustituir la demostracion visual por instrucciones auditivas detalladas y precisas.</p>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Actividad:</strong> El entrenador narra en tiempo real cada movimiento, angulo y punto de apoyo mientras el atleta ejecuta la tecnica.</p>
+          <p class="text-muted text-sm"><strong class="text-ink">Recurso:</strong> Guiones de descripcion verbal estandarizados para cada tecnica base del judo.</p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Estrategia 03</div>
+          <h3 class="font-display text-base font-bold text-ink mb-2">Exploracion Espacial del Tatami</h3>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Objetivo:</strong> Desarrollar la orientacion espacial y la conciencia del entorno de combate.</p>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Actividad:</strong> El atleta recorre el tatami con guia fisica para identificar bordes, centro y posicion del oponente antes de iniciar la practica tecnica.</p>
+          <p class="text-muted text-sm"><strong class="text-ink">Recurso:</strong> Mapa tactil del area de competencia para consulta del entrenador.</p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <div class="strategy-tag">Estrategia 04</div>
+          <h3 class="font-display text-base font-bold text-ink mb-2">Repeticion Progresiva por Fases</h3>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Objetivo:</strong> Interiorizar la tecnica dividiendo cada movimiento en etapas secuenciales simples.</p>
+          <p class="text-muted text-sm mb-1"><strong class="text-ink">Actividad:</strong> Se practica cada fase por separado antes de encadenar el movimiento completo, con retroalimentacion tactil inmediata.</p>
+          <p class="text-muted text-sm"><strong class="text-ink">Recurso:</strong> Videos con descripcion verbal reproducibles a velocidad reducida en esta plataforma.</p>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <div class="video-wrapper rounded-sm shadow-md overflow-hidden border border-border">
+            <iframe src="https://www.youtube.com/embed/zAei-nZkvuM" title="Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="num-badge mt-0.5">Vid. 03</span>
+            <p class="text-sm text-ink font-semibold">Estrategias en Practica — aplicacion del aprendizaje tactil guiado en sesion real.</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="video-wrapper rounded-sm shadow-md overflow-hidden border border-border">
+            <iframe src="https://www.youtube.com/embed/q5LctyMLzDM" title="Video 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="num-badge mt-0.5">Vid. 04</span>
+            <p class="text-sm text-ink font-semibold">Judo Adaptado en Competencia — combates y tecnicas con descripcion verbal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 TECNICAS DE JUDO -->
+    <section>
+      <div class="section-divider mb-10"></div>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">05</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Tecnicas de Judo</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="text-card rounded-sm p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-1">O Soto Gari</h3>
+          <p class="text-muted text-sm leading-relaxed">Gran barrido exterior. El tori proyecta al uke barriendo su pierna por fuera mientras ejerce presion hacia atras con el tronco. Tecnica base para trabajar el equilibrio y la orientacion espacial.</p>
+        </div>
+        <div class="text-card rounded-sm p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-1">O Goshi</h3>
+          <p class="text-muted text-sm leading-relaxed">Gran proyeccion de cadera. El tori pasa el brazo por la espalda del uke y usa la cadera como punto de palanca para lanzarlo. Ideal para trabajar el contacto corporal y la confianza mutua.</p>
+        </div>
+        <div class="text-card rounded-sm p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-1">Tai Otoshi</h3>
+          <p class="text-muted text-sm leading-relaxed">Caida del cuerpo. El tori bloquea la pierna del uke con la propia y lo proyecta hacia adelante usando rotacion de tronco. Requiere sincronizacion precisa del agarre y la postura.</p>
+        </div>
+        <div class="text-card rounded-sm p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-1">De Ashi Barai</h3>
+          <p class="text-muted text-sm leading-relaxed">Barrido de pie avanzado. Se barre el pie del uke en el momento exacto de su avance, desequilibrandolo lateralmente. Desarrolla la sensibilidad tactil y el timing sin necesidad de vision.</p>
+        </div>
+        <div class="text-card rounded-sm p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-1">Kesa Gatame</h3>
+          <p class="text-muted text-sm leading-relaxed">Inmovilizacion en bufanda. Tecnica de suelo donde el tori controla al uke rodeando el cuello con el brazo. Fundamental para el trabajo en ne-waza (judo de suelo) en el que el tacto es esencial.</p>
+        </div>
+        <div class="text-card rounded-sm p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-ink mb-1">Nota Metodologica</h3>
+          <p class="text-muted text-sm leading-relaxed">Cada tecnica se practica primero de forma estatica con guia tactil del entrenador, luego en movimiento lento, y finalmente en randori adaptado con retroalimentacion verbal constante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 RECURSOS PARA ENTRENADORES -->
+    <section>
+      <div class="section-divider mb-10"></div>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">06</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Recursos para Entrenadores</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Recomendaciones Pedagogicas</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Garcia (2020) define la guia didactica como un instrumento que orienta al alumno sobre
+            que y como aprender. Para el judo adaptado, esto implica anticipar las necesidades
+            sensoriales del atleta: usar lenguaje descriptivo, evitar referencias visuales y
+            priorizar el contacto como medio de comunicacion tecnica.
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Metodologia de Ensenanza</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Se recomienda el metodo <strong class="text-ink">inductivo-tactil</strong>: el atleta explora primero
+            el movimiento con su cuerpo antes de recibir la explicacion teorica. Combinar practica
+            guiada, retroalimentacion verbal inmediata y repeticion progresiva por fases garantiza
+            mayor retencion y autonomia del judoka (Aguilar Rivero, 2021).
+          </p>
+        </div>
+        <div class="text-card rounded-sm p-6 shadow-sm md:col-span-2">
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Adaptacion del Entrenamiento</h3>
+          <p class="text-muted leading-relaxed text-sm">
+            Cumellas y Estrada (2022) senalan que el deporte adaptado es un medio fundamental de
+            inclusion social y desarrollo psicomotor. En la practica, esto requiere: modificar los
+            ejercicios de calentamiento para incluir referencias tactiles, usar companeros con
+            experiencia en guia fisica, y disenar circuitos que refuercen la orientacion espacial
+            dentro del tatami antes de trabajar tecnica especifica.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 REFERENCIAS -->
+    <section>
+      <div class="section-divider mb-10"></div>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="num-badge">07</span>
+        <div class="flex-1 h-px bg-border"></div>
+        <h2 class="font-display text-2xl font-bold text-ink">Referencias Bibliograficas</h2>
+        <div class="flex-1 h-px bg-border"></div>
+      </div>
+      <div class="text-card rounded-sm p-6 shadow-sm space-y-2.5">
+        <p class="text-sm text-muted leading-relaxed">Aguilar Rivero, M. (2021). Estrategias de mediacion pedagogica en entornos virtuales de aprendizaje. Editorial Academica Universitaria.</p>
+        <p class="text-sm text-muted leading-relaxed">Arias, F., y Heredia, V. (2023). El proyecto de investigacion: Introduccion a la metodologia cientifica. Episteme.</p>
+        <p class="text-sm text-muted leading-relaxed">Cumellas, M., y Estrada, M. (2022). Deporte adaptado e inclusion: Una mirada desde la educacion fisica. Revista de Ciencias del Deporte, 18(1), 45-58.</p>
+        <p class="text-sm text-muted leading-relaxed">Fernandez, J., y Alvarez, R. (2024). Impacto del judo en la autonomia funcional de personas con discapacidad visual. Editorial Deporte Inclusivo.</p>
+        <p class="text-sm text-muted leading-relaxed">Garcia, L. (2020). La guia didactica: Un recurso indispensable para el aprendizaje autonomo. Universidad Nacional de Educacion a Distancia.</p>
+        <p class="text-sm text-muted leading-relaxed">International Blind Sports Association. (2024). IBSA Judo: Rules and regulations for visual impaired athletes. https://www.ibsasport.org</p>
+        <p class="text-sm text-muted leading-relaxed">International Judo Federation. (2023). IJF Statutes and Judo Moral Code. https://www.ijf.org</p>
+        <p class="text-sm text-muted leading-relaxed">Kano, J. (2021). Mind over muscle: The writings of Jigoro Kano. Kodansha International.</p>
+        <p class="text-sm text-muted leading-relaxed">Lesme, A. et al. (2023). El deporte inclusivo como herramienta pedagogica en jovenes con discapacidad. Revista Iberoamericana de Ciencias del Deporte, 12(2), 88-104.</p>
+        <p class="text-sm text-muted leading-relaxed">Organizacion Mundial de la Salud. (2019). Informe mundial sobre la vision. OMS.</p>
+        <p class="text-sm text-muted leading-relaxed">Organizacion Nacional de Ciegos Espanoles. (2024). Definicion y clasificacion de la discapacidad visual. ONCE.</p>
+        <p class="text-sm text-muted leading-relaxed">Reina, R. (2021). Deporte adaptado: Bases teoricas y aplicaciones practicas. INDE Publicaciones.</p>
+        <p class="text-sm text-muted leading-relaxed">Romero, C. (2022). Metodologia de la investigacion documental. Editorial Trillas.</p>
+        <p class="text-sm text-muted leading-relaxed">Vera, J., y Villery, M. (2022). Investigacion cualitativa en ciencias del deporte: Fundamentos y aplicaciones. Editorial Deportiva Universitaria.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-border mt-10 py-8 text-center">
+    <p class="text-xs text-muted tracking-widest uppercase font-body">
+      Politecnico Colombiano Jaime Isaza Cadavid · Pregrado Profesional en Deportes · Jorge Mario Arbelaez Aguilar · 2026
+    </p>
+  </footer>
+
+</body>
+</html>
